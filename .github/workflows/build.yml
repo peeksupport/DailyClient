@@ -1,0 +1,79 @@
+name: Build DailyClient (Windows)
+on:
+  push:
+    branches: [main]
+    tags: ['v*', 'beta']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Compilar instalador
+        run: npm run dist
+        env:
+          # Opcionales: con un certificado de firma como secretos, el .exe sale firmado.
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+      - name: Datos de la versión
+        id: meta
+        shell: bash
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then TAG="$GITHUB_REF_NAME"; else TAG="v$VER"; fi
+          CH=stable; [ "$TAG" = "beta" ] && CH=beta
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"; echo "tag=$TAG" >> "$GITHUB_OUTPUT"; echo "ch=$CH" >> "$GITHUB_OUTPUT"
+      - name: Firmar manifiesto de actualización (solo si hay claves)
+        if: github.event_name == 'push'
+        shell: bash
+        env:
+          KEY_STABLE: ${{ secrets.UPDATE_KEY_STABLE }}
+          KEY_BETA: ${{ secrets.UPDATE_KEY_BETA }}
+          CH: ${{ steps.meta.outputs.ch }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VER: ${{ steps.meta.outputs.ver }}
+        run: |
+          KEY="$KEY_STABLE"; [ "$CH" = "beta" ] && KEY="$KEY_BETA"
+          if [ -z "$KEY" ]; then echo "Sin clave de firma para $CH: se omite el manifiesto (la app verifica por SHA-256)"; exit 0; fi
+          mkdir -p keys; printf '%s\n' "$KEY" > "keys/$CH.private.pem"
+          FILE=$(ls dist/DailyClient-Setup-*.exe | head -1)
+          BASE="https://github.com/${{ github.repository }}/releases"; U="$BASE/latest/download/latest.json"; [ "$CH" = "beta" ] && U="$BASE/download/beta/latest.json"
+          PREV=""; if curl -fsSL "$U" -o prev.json; then PREV="--prev prev.json"; fi
+          node scripts/sign-update.mjs $PREV --channel "$CH" --version "$VER" --file "$FILE" --url "$BASE/download/$TAG/$(basename "$FILE")"
+          mv latest.json latest.json.sig dist/; rm -rf keys prev.json
+      - name: Resumen de hashes
+        shell: pwsh
+        run: Get-FileHash dist\*.exe -Algorithm SHA256 | Format-Table Hash, Path -AutoSize | Out-String -Width 200 | Tee-Object -FilePath dist\SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DailyClient-Windows
+          path: |
+            dist/*.exe
+            dist/SHA256SUMS.txt
+            dist/latest.json*
+      - name: Publicar Release (versión nueva en main, o etiqueta vX.Y.Z / beta)
+        if: github.event_name == 'push'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CH: ${{ steps.meta.outputs.ch }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VER: ${{ steps.meta.outputs.ver }}
+        run: |
+          ARGS=(); for f in dist/*.exe dist/SHA256SUMS.txt dist/latest.json dist/latest.json.sig; do [ -f "$f" ] && ARGS+=("$f"); done
+          PRE=(); [ "$CH" = "beta" ] && PRE=(--prerelease)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            if [[ "$GITHUB_REF" == refs/tags/* ]]; then gh release upload "$TAG" "${ARGS[@]}" --clobber; else echo "Ya existe la Release $TAG: súbela de versión en package.json para publicar otra"; fi
+          else
+            gh release create "$TAG" "${ARGS[@]}" --target "$GITHUB_SHA" --title "DailyClient $VER" "${PRE[@]}" --generate-notes
+          fi

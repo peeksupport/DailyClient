@@ -1,0 +1,15 @@
+appId: com.imchahinee.dailyclient
+productName: DailyClient
+copyright: imchahinee
+directories: { output: dist, buildResources: resources }
+files: [out/**, package.json]
+asar: true
+afterPack: ./scripts/afterPack.js
+win:
+  target: [{ target: nsis, arch: [x64] }, { target: portable, arch: [x64] }]
+  icon: resources/icon.ico
+  requestedExecutionLevel: asInvoker   # nunca pedir admin
+  # FIRMA DIGITAL: definir CSC_LINK + CSC_KEY_PASSWORD (certificado OV/EV) o Azure Trusted Signing en CI.
+portable: { artifactName: 'DailyClient-Portable-${version}.${ext}' }
+nsis: { artifactName: 'DailyClient-Setup-${version}.${ext}', oneClick: false, perMachine: false, allowToChangeInstallationDirectory: true, deleteAppDataOnUninstall: false }
+publish: null
