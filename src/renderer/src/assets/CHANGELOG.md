@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10
+- Corregido: error «ADM-ZIP: Descriptor data is malformed» al importar instancias de otros launchers.
+### EN
+- Fixed: "ADM-ZIP: Descriptor data is malformed" when importing instances from other launchers.
+
 ## 0.09
 - Fondos: renders oficiales de Minecraft en alta resolución, sin desenfoque.
 - Añade mods, texturas y shaders directamente desde cada instancia (buscando o desde tu PC).

@@ -1,3 +1,4 @@
+import { openZip } from './open-zip'
 import AdmZip from 'adm-zip'
 import { BrowserWindow, dialog } from 'electron'
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync } from 'fs'
@@ -76,7 +77,7 @@ async function importMrpack(zip: AdmZip): Promise<Instance> {
   return inst
 }
 export async function importMrpackFromPath(path: string): Promise<Instance> {
-  const inst = await importMrpack(new AdmZip(path))
+  const inst = await importMrpack(openZip(path))
   securityLog('info', 'INSTANCE_IMPORTED', `Modpack instalado: ${inst.name}`)
   broadcast('instances-changed', null); return inst
 }
@@ -88,7 +89,7 @@ export async function importInstance(file?: string): Promise<Instance | null> {
     path = r.filePaths[0]
   }
   if (!/\.(dcinstance|mrpack)$/i.test(path)) throw new Error('Formato no admitido')
-  const zip = new AdmZip(path)
+  const zip = openZip(path)
   const inst = zip.getEntry('modrinth.index.json') ? await importMrpack(zip) : await importDc(zip)
   securityLog('info', 'INSTANCE_IMPORTED', `Instancia importada: ${inst.name}`)
   broadcast('instances-changed', null); void mkdirSync; return inst

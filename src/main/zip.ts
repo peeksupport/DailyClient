@@ -1,3 +1,4 @@
+import { openZip } from './open-zip'
 import AdmZip from 'adm-zip'
 import { mkdirSync, writeFileSync } from 'fs'
 import { dirname } from 'path'
@@ -26,7 +27,7 @@ export interface ScanResult { ok: boolean; warnings: string[]; error?: string }
 /** Validación estática de mods / resource packs / shaders descargados. */
 export function scanArchive(file: string, type: ProjectType): ScanResult {
   let zip: AdmZip
-  try { zip = new AdmZip(file) } catch { return { ok: false, warnings: [], error: 'El archivo no es un JAR/ZIP válido' } }
+  try { zip = openZip(file) } catch { return { ok: false, warnings: [], error: 'El archivo no es un JAR/ZIP válido' } }
   const entries = zip.getEntries()
   if (entries.length > 60_000) return { ok: false, warnings: [], error: 'Demasiadas entradas en el archivo' }
   const warnings: string[] = []

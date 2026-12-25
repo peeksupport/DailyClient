@@ -1,3 +1,4 @@
+import { openZip } from './open-zip'
 import AdmZip from 'adm-zip'
 import { statSync } from 'fs'
 
@@ -21,7 +22,7 @@ export function readModMeta(file: string): ModMeta {
   const hit = cache.get(key); if (hit) return hit
   let m: ModMeta = { platform: 'unknown' }
   try {
-    const z = new AdmZip(file); const f = text(z, 'fabric.mod.json'); const q = text(z, 'quilt.mod.json')
+    const z = openZip(file); const f = text(z, 'fabric.mod.json'); const q = text(z, 'quilt.mod.json')
     if (f) {
       const j = JSON.parse(f); const icon = typeof j.icon === 'string' ? j.icon : j.icon ? (Object.values(j.icon).pop() as string) : undefined
       m = { platform: 'fabric', id: j.id, name: j.name ?? j.id, version: clean(j.version), description: j.description, depends: j.depends, breaks: Object.keys(j.breaks ?? {}), provides: j.provides, icon: img(z, icon),
@@ -45,7 +46,7 @@ export function readModMeta(file: string): ModMeta {
 }
 export function readPackMeta(file: string): { description?: string; icon?: string } {
   try {
-    const z = new AdmZip(file); const t = text(z, 'pack.mcmeta'); let d: unknown
+    const z = openZip(file); const t = text(z, 'pack.mcmeta'); let d: unknown
     if (t) { const x = JSON.parse(t).pack?.description; d = typeof x === 'string' ? x : Array.isArray(x) ? x.map((y: any) => y.text ?? y).join('') : x?.text }
     return { description: typeof d === 'string' ? d.replace(/§./g, '') : undefined, icon: img(z, 'pack.png') }
   } catch { return {} }
