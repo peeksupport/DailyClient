@@ -101,6 +101,7 @@ export async function repairInstance(id: string): Promise<IntegrityIssue[]> {
   const { lock } = loadLock(id)
   for (const i of issues.filter((x) => (x.kind === 'missing' || x.kind === 'modified') && !x.path.startsWith('game:'))) {
     const e = lock.files[i.path]; if (!e) continue
+    if (!e.url) { delete lock.files[i.path]; saveLock(id, lock); continue } // añadido desde el PC: nunca se borra el archivo
     rmSync(safeJoin(dir, i.path), { force: true })
     await download(e.url, safeJoin(dir, i.path), { sha256: e.sha256 })
     securityLog('info', 'FILE_REPAIRED', `Reparado: ${i.path}`)

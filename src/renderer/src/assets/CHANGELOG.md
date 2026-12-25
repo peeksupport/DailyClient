@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.09
+- Fondos: renders oficiales de Minecraft en alta resolución, sin desenfoque.
+- Añade mods, texturas y shaders directamente desde cada instancia (buscando o desde tu PC).
+- CurseForge listo para usar; lo ya instalado aparece marcado.
+- Icono oficial de Discord.
+- Corregido: las noticias principales daban error 404.
+### EN
+- Backgrounds: official high-resolution Minecraft renders, no blur.
+- Add mods, textures and shaders right from each instance (search or from your PC).
+- CurseForge ready to use; installed items are marked.
+- Official Discord icon.
+- Fixed: main news returned a 404 error.
+
 ## 0.08
 - Bienvenida al abrir por primera vez: idioma, estilo de botones e inicio de sesión con Microsoft.
 - Corregido: la skin ya carga en el Armario y en el perfil.

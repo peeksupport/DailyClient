@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ContentIssue, ContentItem, Instance, ModProfile, ModUpdate } from '@shared/types'
 import { Modal, Switch, Empty } from './ui'
 import { Icon } from './Icon'
-import { errMsg, invoke } from '@/lib/api'
+import { errMsg, invoke, pathOf } from '@/lib/api'
+import { Search } from '@/pages/Search'
 import { useStore } from '@/lib/store'
 import { fmtSize } from '@/lib/format'
 
@@ -15,6 +16,12 @@ export function ContentView({ inst, tab }: { inst: Instance; tab: Tab }) {
   const s = useStore(); const [items, setItems] = useState<ContentItem[] | null>(null); const [issues, setIssues] = useState<ContentIssue[]>([]); const [ups, setUps] = useState<Record<string, ModUpdate>>({})
   const [prof, setProf] = useState<{ active?: string; profiles: ModProfile[] }>({ profiles: [] }); const [filter, setFilter] = useState<Filter>('all'); const [cat, setCat] = useState(''); const [q, setQ] = useState('')
   const [busy, setBusy] = useState<string | null>(null); const [checking, setChecking] = useState(false); const [pname, setPname] = useState('')
+  const [adding, setAdding] = useState(false); const [over, setOver] = useState(false)
+  const noMods = tab === 'mod' && inst.loader === 'vanilla'
+  const addLocal = async (paths?: string[]) => {
+    try { const n = await invoke('content:add', inst.id, tab, paths); if (n) s.toast('success', `${n} archivos añadidos`) } catch (e) { s.toast('error', errMsg(e)) }
+    await load()
+  }
   const load = useCallback(async () => {
     try { const [i, is, p] = await Promise.all([invoke('content:list', inst.id), invoke('content:issues', inst.id), invoke('profiles:list', inst.id)]); setItems(i); setIssues(is); setProf(p) } catch (e) { s.toast('error', errMsg(e)) }
   }, [inst.id])
@@ -31,7 +38,16 @@ export function ContentView({ inst, tab }: { inst: Instance; tab: Tab }) {
     && (filter === 'all' || (filter === 'on' && i.enabled) || (filter === 'off' && !i.enabled) || (filter === 'upd' && ups[i.path]) || (filter === 'bad' && bad.has(i.path))) && (!cat || i.categories?.includes(cat)))
   const nUp = Object.keys(ups).length
   return (
-    <>
+    <div className={`dropzone ${over ? 'over' : ''}`}
+      onDragOver={(e) => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); e.stopPropagation(); setOver(true) } }}
+      onDragLeave={() => setOver(false)}
+      onDrop={(e) => { e.preventDefault(); e.stopPropagation(); setOver(false); const p = Array.from(e.dataTransfer.files).map(pathOf); if (p.length) void addLocal(p) }}>
+      {noMods ? <div className="banner"><Icon n="alert" />Esta instancia es Vanilla: los mods necesitan Fabric, Quilt, Forge o NeoForge.</div>
+        : <div className="add-bar">
+          <button className="btn primary" onClick={() => setAdding(true)}><Icon n="plus" size={18} />{tab === 'mod' ? 'Añadir mods' : tab === 'shader' ? 'Añadir shaders' : 'Añadir texturas'}</button>
+          <button className="btn ghost" onClick={() => void addLocal()}><Icon n="folder" size={18} />Desde mi PC</button>
+          <span className="hint">También puedes arrastrar los archivos aquí.</span></div>}
+      {adding && <Modal title={`Añadir a ${inst.name}`} wide onClose={() => { setAdding(false); void load() }}><Search instance={inst} only={tab} /></Modal>}
       {issues.length > 0 && <div className="panel" style={{ marginBottom: 12 }}><b><Icon n="alert" size={16} /> {issues.length} {issues.length === 1 ? 'problema detectado' : 'problemas detectados'}</b>
         {issues.slice(0, 6).map((i, k) => <div key={k} className={`issue ${i.level}`}>• {i.message}</div>)}{issues.length > 6 && <div className="hint">y {issues.length - 6} más…</div>}</div>}
       <div className="toolbar">
@@ -47,7 +63,7 @@ export function ContentView({ inst, tab }: { inst: Instance; tab: Tab }) {
           <button className="btn ghost sm" disabled={!pname.trim()} onClick={() => void act('prof', async () => { await invoke('profiles:save', inst.id, pname); setPname('') }, 'Perfil guardado')}>Guardar</button>
           {prof.active && <button className="icon-btn" aria-label="Eliminar perfil" onClick={() => void act('prof', () => invoke('profiles:delete', inst.id, prof.active!))}><Icon n="trash" size={16} /></button>}</div>}
       </div>
-      {items && list.length === 0 && <Empty icon="folder" title="Nada por aquí" text="Instala contenido desde la pestaña Buscar o cambia los filtros." />}
+      {items && list.length === 0 && <Empty icon="folder" title="Nada por aquí" text="Añade contenido con los botones de arriba o cambia los filtros." />}
       {list.map((i) => (
         <div key={i.path} className={`mod-card ${i.enabled ? '' : 'off'} ${bad.has(i.path) ? 'bad' : ''}`}>
           {i.icon ? <img className="mod-ico" src={i.icon} alt="" /> : <div className="mod-ico"><Icon n="folder" size={20} /></div>}
@@ -62,7 +78,7 @@ export function ContentView({ inst, tab }: { inst: Instance; tab: Tab }) {
             <button className="icon-btn" aria-label={`Eliminar ${i.name}`} disabled={busy === i.path} onClick={() => void act(i.path, () => invoke('content:remove', inst.id, i.path), 'Eliminado')}><Icon n="trash" size={16} /></button></div>
             {ups[i.path] && <button className="btn primary sm" disabled={busy === i.path} onClick={() => void act(i.path, () => invoke('content:update', inst.id, i.path), `${i.title ?? i.name} actualizado`)}>{busy === i.path ? 'Actualizando…' : `Actualizar → ${ups[i.path].latest}`}</button>}</div>
         </div>))}
-    </>
+    </div>
   )
 }
 

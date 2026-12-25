@@ -37,6 +37,7 @@ export interface IpcMap {
   'instances:repair': { args: [id: string]; ret: T.IntegrityIssue[] }
   'mods:search': { args: [input: T.SearchInput]; ret: { hits: T.ModHit[]; total: number } }
   'mods:install': { args: [input: T.InstallInput]; ret: T.InstalledFile[] }
+  'content:add': { args: [id: string, type: T.ContentItem['type'], paths?: string[]]; ret: number }
   'content:list': { args: [id: string]; ret: T.ContentItem[] }
   'content:toggle': { args: [id: string, path: string]; ret: void }
   'content:remove': { args: [id: string, path: string]; ret: void }

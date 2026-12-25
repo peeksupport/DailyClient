@@ -26,7 +26,7 @@ export async function exportInstance(id: string, embedMods: boolean): Promise<st
       const rp = rel ? `${rel}/${n}` : n
       if (!rel && SKIP.has(n)) continue
       if (statSync(join(dir, rp)).isDirectory()) walk(rp)
-      else if (embedMods || !lock.files[rp]) zip.addFile(`files/${rp}`, readFileSync(join(dir, rp)))
+      else if (embedMods || !lock.files[rp]?.url) zip.addFile(`files/${rp}`, readFileSync(join(dir, rp)))
     }
   }
   walk('')

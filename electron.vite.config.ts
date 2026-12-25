@@ -16,7 +16,7 @@ const csp = {
 }
 
 export default defineConfig({
-  main: { plugins: [externalizeDepsPlugin()], resolve: { alias: { '@shared': shared } } },
+  main: { define: { __CF_KEY__: JSON.stringify(process.env.CURSEFORGE_API_KEY ?? '') }, plugins: [externalizeDepsPlugin()], resolve: { alias: { '@shared': shared } } },
   preload: { plugins: [externalizeDepsPlugin({ exclude: [] })], resolve: { alias: { '@shared': shared } } },
   renderer: {
     plugins: [react(), csp],

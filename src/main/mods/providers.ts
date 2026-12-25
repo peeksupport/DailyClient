@@ -5,7 +5,12 @@ const MR = 'https://api.modrinth.com/v2'
 const CF = 'https://api.curseforge.com/v1'
 const CF_CLASS: Record<ProjectType, number> = { mod: 6, resourcepack: 12, shader: 6552, modpack: 4471 }
 const CF_LOADER: Record<string, number> = { forge: 1, fabric: 4, quilt: 5, neoforge: 6 }
-const cfHeaders = (k: string) => { if (!k) throw new Error('Configura tu API key de CurseForge en Ajustes → Privacidad y servicios'); return { 'x-api-key': k } }
+declare const __CF_KEY__: string // se inyecta al compilar desde el secreto CURSEFORGE_API_KEY
+const cfHeaders = (user: string) => {
+  const k = user || (typeof __CF_KEY__ === 'string' ? __CF_KEY__ : '')
+  if (!k) throw new Error('Configura tu API key de CurseForge en Ajustes → APIs')
+  return { 'x-api-key': k }
+}
 
 export async function searchProjects(p: SearchInput, cfKey: string): Promise<{ hits: ModHit[]; total: number }> {
   if (p.provider === 'modrinth') {

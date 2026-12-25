@@ -13,6 +13,7 @@ import { exportInstance, importInstance } from './exchange'
 import { repairInstance, verifyInstance } from './integrity'
 import { searchProjects } from './mods/providers'
 import { installProject } from './mods/install'
+import { addFiles } from './mods/local'
 import { getLogs, getState, isRunning, launch, stop } from './launcher'
 import { withLock } from './oplock'
 import * as bk from './backups'
@@ -84,6 +85,7 @@ export function registerHandlers(getWin: () => BrowserWindow | null): void {
   const L = (id: string) => `inst:${assertId(id)}`
   const idle = (id: string) => { if (isRunning(assertId(id))) throw new Error('Cierra Minecraft antes de hacer esto') }
   handle('mods:install', (i) => withLock(L(i.instanceId), () => installProject(i)))
+  handle('content:add', (id, t, paths) => withLock(L(id), () => addFiles(id, t === 'shader' || t === 'resourcepack' ? t : 'mod', paths)))
   handle('content:list', (id) => listContent(assertId(id)))
   handle('content:toggle', (id, p) => withLock(L(id), async () => toggleContent(id, p)))
   handle('content:remove', (id, p) => withLock(L(id), async () => removeContent(id, p)))

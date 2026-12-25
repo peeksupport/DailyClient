@@ -50,7 +50,7 @@ export interface UpdateInfo { version: string; notes: string; size: number; chan
 
 export interface ContentItem {
   path: string; name: string; type: Exclude<ProjectType, 'modpack'>; enabled: boolean; size: number
-  tracked: boolean; title?: string; provider?: Provider
+  tracked: boolean; title?: string; provider?: Provider; projectId?: string
   version?: string; author?: string; description?: string; icon?: string; categories?: string[]; modId?: string
 }
 export interface ContentIssue { level: 'warn' | 'error'; path: string; message: string }

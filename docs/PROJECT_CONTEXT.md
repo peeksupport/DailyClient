@@ -62,3 +62,8 @@ GitHub Actions (`.github/workflows/build.yml`) compila en `windows-latest` y gen
 - Primer uso: `pages/Welcome.tsx` (ajustes `onboarded` y `buttonStyle`). El estilo de botones se aplica con `data-btn` en `<html>`.
 - Publicar: `actualizar.bat` (copia la carpeta sobre un clon del repo y hace push a `main`). Subir siempre `version` en package.json y añadir la sección en CHANGELOG. No borra archivos del repo.
 - Pendiente: mods de CurseForge (siguiente actualización).
+
+## Notas de la v0.09
+- Fondos: `main/art.ts` descarga los paquetes oficiales de minecraft.net/collectibles (`wallpaperFor`). Añadir ahí cada drop nuevo.
+- CurseForge: clave del usuario (Ajustes → APIs) o secreto de GitHub `CURSEFORGE_API_KEY` inyectado al compilar. Pendiente: modpacks y actualizaciones de mods de CurseForge.
+- Archivos añadidos desde el PC: en el lock con `url: ''` (no se re-descargan ni se borran al reparar).

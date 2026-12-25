@@ -14,12 +14,13 @@ const okUrl = (u: string, host: RegExp) => (host.test(u) ? u : '')
 
 async function minecraft(lang: 'es' | 'en'): Promise<NewsItem[]> {
   const loc = lang === 'es' ? 'es-es' : 'en-us'
+  const BASE = 'https://launchercontent.mojang.com'
   try {
-    const j = await getJson<any>(`https://www.minecraft.net/content/minecraft-net/_jcr_content.articles.grid?tagsPath=minecraft:article/news&offset=0&pageSize=24&lang=/content/minecraft-net/language-masters/${loc}`)
-    const out = (j.article_grid ?? []).map((a: any): NewsItem => {
-      const t = a.default_tile ?? {}; const u = new URL(String(a.article_url ?? a.articleURL ?? ''), 'https://www.minecraft.net').href
-      return { id: u, title: str(t.title, 160), summary: str(t.sub_header, 300) || undefined, image: okImg(t.image?.imageURL ? new URL(t.image.imageURL, 'https://www.minecraft.net').href : undefined), url: okUrl(u, /^https:\/\/www\.minecraft\.net\//), date: Date.parse(a.publish_date) || 0, category: str(a.primary_category ?? 'News', 30), source: 'minecraft' }
-    }).filter((n: NewsItem) => n.title && n.url)
+    const j = await getJson<any>(`${BASE}/v2/news.json`)
+    const out = (j.entries ?? []).filter((a: any) => !a.newsType || a.newsType.includes('Java')).map((a: any): NewsItem => {
+      const u = String(a.readMoreLink ?? ''); const img = a.newsPageImage?.url ?? a.playPageImage?.url
+      return { id: str(a.id ?? u, 80), title: str(a.title, 160), summary: str(a.text, 300) || undefined, image: img ? okImg(BASE + img) : undefined, url: okUrl(u, /^https:\/\/(www\.)?minecraft\.net\//), date: Date.parse(a.date) || 0, category: str(a.category ?? 'News', 30), source: 'minecraft' }
+    }).filter((n: NewsItem) => n.title && n.url).sort((x: NewsItem, y: NewsItem) => y.date - x.date).slice(0, 24)
     if (out.length) return out
   } catch (e) { log('warn', 'news', `Noticias principales no disponibles: ${(e as Error).message}`) }
   // Respaldo: notas de versión oficiales de Java Edition

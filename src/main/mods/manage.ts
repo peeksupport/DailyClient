@@ -29,7 +29,7 @@ export function listContent(id: string): ContentItem[] {
       const rel = `${folder}/${name}`; const e = lock.files[rel]; let size = 0
       try { size = statSync(join(d, name)).size } catch { /* noop */ }
       const abs = join(d, name); const mm = type === 'mod' ? readModMeta(abs) : null; const pm = type === 'resourcepack' ? readPackMeta(abs) : null
-      out.push({ path: rel, name: name.replace(/\.disabled$/i, ''), type, enabled: !/\.disabled$/i.test(name), size, tracked: !!e,
+      out.push({ path: rel, name: name.replace(/\.disabled$/i, ''), type, enabled: !/\.disabled$/i.test(name), size, tracked: !!e, projectId: e?.projectId,
         title: e?.title ?? mm?.name, provider: e?.provider, version: e?.version ?? mm?.version, author: e?.author ?? mm?.authors?.[0],
         description: e?.description ?? mm?.description ?? pm?.description, icon: e?.iconUrl ?? mm?.icon ?? pm?.icon, categories: e?.categories, modId: mm?.id })
     }

@@ -38,7 +38,7 @@ export function SettingsPage({ section, onBack }: { section: string; onBack: () 
   const txt = (k: 'javaPath' | 'msClientId' | 'discordClientId' | 'curseforgeKey', ph: string, pw = false) => <input key={String(set[k])} className="input" style={{ width: 300 }} type={pw ? 'password' : 'text'} defaultValue={set[k]} placeholder={ph} onBlur={(e) => e.target.value !== set[k] && void p({ [k]: e.target.value.trim() })} />
 
   const rows: Row[] = [
-    { sec: 'launcher', ic: 'link', t: 'Discord RPC', d: 'Muestra a qué juegas en tu perfil de Discord.', keys: ['discordRpc'], node: sw('discordRpc', 'Discord RPC') },
+    { sec: 'launcher', ic: 'discord', t: 'Discord RPC', d: 'Muestra a qué juegas en tu perfil de Discord.', keys: ['discordRpc'], node: sw('discordRpc', 'Discord RPC') },
     { sec: 'launcher', ic: 'max', t: 'Iniciar maximizado', d: 'Abre la ventana del launcher maximizada. Se aplica al reiniciar.', keys: ['startMaximized'], node: sw('startMaximized', 'Iniciar maximizado') },
     { sec: 'launcher', ic: 'eye', t: 'Mientras se juega', d: 'Lo que hace el launcher mientras Minecraft está en ejecución.', keys: ['closeOnLaunch'], node: <Sel value={set.closeOnLaunch} onChange={(v) => void p({ closeOnLaunch: v })} opts={[['keep', 'Mantener abierto'], ['minimize', 'Minimizar'], ['hide', 'Ocultar en la bandeja']]} /> },
     { sec: 'launcher', ic: 'power', t: 'Al cerrar la ventana', d: 'Salir del todo o seguir en segundo plano (bandeja del sistema).', keys: ['closeAction'], node: <Sel value={set.closeAction} onChange={(v) => void p({ closeAction: v })} opts={[['exit', 'Salir'], ['tray', 'Seguir en segundo plano']]} /> },

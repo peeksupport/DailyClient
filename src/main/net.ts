@@ -48,7 +48,7 @@ export async function postJson<T = any>(url: string, body: unknown, headers?: Re
 }
 
 class HashError extends Error {}
-export interface DownloadOpts { sha256?: string; sha1?: string; sha512?: string; maxBytes?: number; onProgress?: (done: number, total: number) => void }
+export interface DownloadOpts { headers?: Record<string, string>; sha256?: string; sha1?: string; sha512?: string; maxBytes?: number; onProgress?: (done: number, total: number) => void }
 /** Descarga a disco con verificación de hash. Si no coincide, se descarta y se registra. */
 /** Descarga con hasta 3 intentos (no se reintenta un hash incorrecto: eso indica manipulación). */
 export async function download(url: string, dest: string, o: DownloadOpts = {}): Promise<{ sha256: string; size: number }> {
@@ -64,7 +64,7 @@ export async function download(url: string, dest: string, o: DownloadOpts = {}):
   throw last
 }
 async function downloadOnce(url: string, dest: string, o: DownloadOpts): Promise<{ sha256: string; size: number }> {
-  const res = await request(url, { timeoutMs: 900_000 })
+  const res = await request(url, { timeoutMs: 900_000, headers: o.headers })
   if (!res.ok || !res.body) throw new HttpError(res.status, `Descarga fallida (HTTP ${res.status})`)
   const total = Number(res.headers.get('content-length') ?? 0)
   const max = o.maxBytes ?? 2 * 1024 ** 3
