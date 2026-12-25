@@ -56,3 +56,9 @@ GitHub Actions (`.github/workflows/build.yml`) compila en `windows-latest` y gen
 - Páginas: `home`, `versions`, `search`, `news`, `screens`, `wardrobe`, `settings`, `instance` (`pages/InstancePage.tsx`, pestañas con `InstTab`). El engranaje de Home abre la página de la instancia.
 - Estadísticas por instancia: `sessions.json` (se escribe al cerrar el juego). Mundos: `main/worlds.ts`.
 - CI: un push a `main` con una versión NUEVA en package.json crea la Release `vX.Y.Z` automáticamente; si ya existe, no la toca (las actualizaciones se basan en la versión).
+
+## Notas de la v0.08
+- Skins: Mojang entrega las texturas con `http://`; `textureData` las pasa a HTTPS.
+- Primer uso: `pages/Welcome.tsx` (ajustes `onboarded` y `buttonStyle`). El estilo de botones se aplica con `data-btn` en `<html>`.
+- Publicar: `actualizar.bat` (copia la carpeta sobre un clon del repo y hace push a `main`). Subir siempre `version` en package.json y añadir la sección en CHANGELOG. No borra archivos del repo.
+- Pendiente: mods de CurseForge (siguiente actualización).

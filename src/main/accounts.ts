@@ -54,6 +54,11 @@ export async function getSession(): Promise<ActiveSession> {
     throw e
   }
 }
+export function setSkin(id: string, skinUrl?: string): void {
+  const a = load().accounts.find((x) => x.id === id)
+  if (!a || !skinUrl || a.skinUrl === skinUrl) return
+  a.skinUrl = skinUrl; save(); broadcast('accounts-changed', null)
+}
 export function select(id: string): void {
   const st = load()
   if (st.accounts.some((a) => a.id === id)) { st.active = id; save(); broadcast('accounts-changed', null) }

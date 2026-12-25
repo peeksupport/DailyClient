@@ -22,6 +22,7 @@ export function setSettings(patch: Partial<Settings>): Settings {
   }
   next.defaultRamMb = Math.min(65536, Math.max(1024, Math.round(next.defaultRamMb)))
   next.language = oneOf(next.language, ['auto', 'es', 'en'], 'auto')
+  next.buttonStyle = oneOf(next.buttonStyle, ['rounded', 'pill', 'square'], 'rounded')
   next.closeOnLaunch = oneOf(next.closeOnLaunch, ['keep', 'minimize', 'hide'], 'keep')
   next.closeAction = oneOf(next.closeAction, ['exit', 'tray'], 'exit')
   next.accent = oneOf(next.accent, ['blue', 'violet', 'green', 'orange', 'pink', 'red'], 'blue')

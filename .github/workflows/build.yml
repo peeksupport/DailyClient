@@ -72,8 +72,10 @@ jobs:
         run: |
           ARGS=(); for f in dist/*.exe dist/SHA256SUMS.txt dist/latest.json dist/latest.json.sig; do [ -f "$f" ] && ARGS+=("$f"); done
           PRE=(); [ "$CH" = "beta" ] && PRE=(--prerelease)
+          node -e "const v=process.argv[1],m=v.match(/^0\.0\.(\d+)$/),l=m?'0.'+m[1].padStart(2,'0'):v;const s=require('fs').readFileSync('src/renderer/src/assets/CHANGELOG.md','utf8').split(/^## /m).find(x=>x.startsWith(l));require('fs').writeFileSync('notes.md',s?s.split('\n').slice(1).join('\n').trim():'')" "$VER"
+          NOTES=(--generate-notes); [ -s notes.md ] && NOTES=(--notes-file notes.md)
           if gh release view "$TAG" >/dev/null 2>&1; then
             if [[ "$GITHUB_REF" == refs/tags/* ]]; then gh release upload "$TAG" "${ARGS[@]}" --clobber; else echo "Ya existe la Release $TAG: súbela de versión en package.json para publicar otra"; fi
           else
-            gh release create "$TAG" "${ARGS[@]}" --target "$GITHUB_SHA" --title "DailyClient $VER" "${PRE[@]}" --generate-notes
+            gh release create "$TAG" "${ARGS[@]}" --target "$GITHUB_SHA" --title "DailyClient $VER" "${PRE[@]}" "${NOTES[@]}"
           fi

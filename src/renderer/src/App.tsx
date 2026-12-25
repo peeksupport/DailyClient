@@ -4,6 +4,7 @@ import { ProgressBar, Toasts } from './components/ui'
 import { NotesModal } from './components/Notes'
 import { StatsModal } from './components/Stats'
 import { Icon } from './components/Icon'
+import { Welcome } from './pages/Welcome'
 import { Home } from './pages/Home'
 import { Versions } from './pages/Versions'
 import { Search } from './pages/Search'
@@ -36,6 +37,7 @@ export default function App() {
   const openSettings = (sec?: string) => { setSection(sec ?? 'launcher'); setPage('settings') }
   // Apariencia: color de acento y modo ligero (también mientras se juega, para gastar menos)
   useEffect(() => { document.documentElement.dataset.accent = s.settings?.accent ?? 'blue' }, [s.settings?.accent])
+  useEffect(() => { document.documentElement.dataset.btn = s.settings?.buttonStyle ?? 'rounded' }, [s.settings?.buttonStyle])
   const lite = !!s.settings?.lowResources || s.game.status === 'running'
   // Tras actualizar: muestra las novedades de la versión instalada una sola vez
   useEffect(() => {
@@ -65,6 +67,9 @@ export default function App() {
     window.addEventListener('dragover', over); window.addEventListener('dragleave', leave); window.addEventListener('drop', drop)
     return () => { window.removeEventListener('dragover', over); window.removeEventListener('dragleave', leave); window.removeEventListener('drop', drop) }
   }, [s.refreshInstances])
+  // Primera vez: la bienvenida se muestra antes que cualquier sección
+  if (!s.settings) return <div className="app" />
+  if (!s.settings.onboarded) return <Welcome />
   return (
     <div className={`app ${s.settings?.animations === false ? 'no-anim' : ''} ${lite ? 'lite' : ''}`}>
       <TitleBar page={page} go={setPage} openSettings={openSettings} openStats={() => setStats(true)} />

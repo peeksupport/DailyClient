@@ -4,13 +4,13 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs'
 import { basename, join } from 'path'
 import type { LibSkin, ProfileInfo } from '@shared/types'
 import { P, assertId } from './paths'
-import { getSession } from './accounts'
+import { getSession, setSkin } from './accounts'
 import { getJson, request } from './net'
 
 const idx = () => join(P.skins, 'index.json')
 const readIdx = (): LibSkin[] => { try { return JSON.parse(readFileSync(idx(), 'utf8')) } catch { return [] } }
 const writeIdx = (l: LibSkin[]) => { mkdirSync(P.skins, { recursive: true }); writeFileSync(idx(), JSON.stringify(l)) }
-const API = 'http://api.minecraftservices.com/minecraft'
+const API = 'https://api.minecraftservices.com/minecraft'
 export const listSkins = readIdx
 
 function checkPng(buf: Buffer): void {
@@ -48,7 +48,9 @@ export async function applySkin(id: string, variant: 'classic' | 'slim'): Promis
 export async function getProfile(): Promise<ProfileInfo> {
   const s = await getSession()
   const p: any = await getJson(`${API}/profile`, { Authorization: `Bearer ${s.accessToken}` })
-  return { id: p.id, name: p.name, skins: p.skins ?? [], capes: p.capes ?? [] }
+  const skins = p.skins ?? []
+  setSkin(p.id, skins.find((k: { state: string }) => k.state === 'ACTIVE')?.url) // mantiene al día la cara del perfil
+  return { id: p.id, name: p.name, skins, capes: p.capes ?? [] }
 }
 export async function setCape(capeId: string | null): Promise<void> {
   const s = await getSession()
@@ -60,6 +62,9 @@ export async function setCape(capeId: string | null): Promise<void> {
 const texCache = new Map<string, string>()
 export async function textureData(url: string): Promise<string> {
   const u = new URL(url)
+  // Mojang devuelve las texturas con http://; se descargan siempre por HTTPS
+  if (u.hostname === 'textures.minecraft.net' && u.protocol === 'http:') u.protocol = 'https:'
+  url = u.href
   if (u.protocol !== 'https:' || u.hostname !== 'textures.minecraft.net') throw new Error('Textura no permitida')
   if (texCache.has(url)) return texCache.get(url)!
   const res = await request(url)

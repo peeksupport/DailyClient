@@ -3,7 +3,8 @@
   --bg: #0a0e13; --bg-elev: #0f151c; --surface: #141b24; --surface-2: #1a232f; --surface-3: #222d3b;
   --border: #26323f; --border-strong: #37475b;
   --text: #eaf0f7; --text-2: #a3b1c2; --text-3: #6f7f93;
-  --accent: #1d8fe8; --accent-hover: #3aa2f2; --accent-press: #1678c6; --accent-soft: rgba(29, 143, 232, 0.16);
+  --accent: #0a84ff; --accent-hover: #2f98ff; --accent-press: #006fe0; --accent-soft: rgba(10, 132, 255, 0.16);
+  --r-btn: 10px;
   --success: #3fb97c; --warning: #e5a935; --danger: #e5534b; --danger-soft: rgba(229, 83, 75, 0.14);
   --r-sm: 6px; --r-md: 10px; --r-lg: 14px; --r-xl: 20px;
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;

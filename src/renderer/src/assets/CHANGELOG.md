@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.08
+- Bienvenida al abrir por primera vez: idioma, estilo de botones e inicio de sesión con Microsoft.
+- Corregido: la skin ya carga en el Armario y en el perfil.
+- Repaso visual de todas las secciones e icono actualizado.
+- Nuevo ajuste «Estilo de botones» en Apariencia.
+- Actualizaciones con doble clic en actualizar.bat.
+### EN
+- First-run welcome: language, button style and Microsoft sign-in.
+- Fixed: your skin now loads in the Wardrobe and on your profile.
+- Visual refresh of every section and updated icon.
+- New "Button style" setting under Appearance.
+- One-click publishing with actualizar.bat.
+
 ## 0.07
 - Nueva página de cada instancia (como en OneClient): Resumen con estadísticas y gráfica de tiempo de juego, Registros, Fotos de pantalla, Mods, Sombreadores, Texturas, Mundos, Paquetes de datos y Ajustes con guardado automático.
 - Actualizaciones: ya no da «Error 404». GitHub publica una Release automática al subir una versión nueva, y la app explica cuando todavía no hay ninguna.
