@@ -1,7 +1,7 @@
 {
   "name": "dailyclient",
   "productName": "DailyClient",
-  "version": "0.0.11",
+  "version": "0.0.12",
   "description": "DailyClient - launcher de Minecraft seguro para cuentas premium",
   "author": "imchahinee",
   "license": "UNLICENSED",

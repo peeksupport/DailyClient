@@ -17,7 +17,11 @@ export interface IpcMap {
   'skins:texture': { args: [url: string]; ret: string }
   'profile:get': { args: []; ret: T.ProfileInfo }
   'skins:library': { args: []; ret: T.LibSkin[] }
-  'skins:import': { args: []; ret: T.LibSkin | null }
+  'skins:import': { args: [path?: string]; ret: T.LibSkin | null }
+  'skins:fromPlayer': { args: [name: string]; ret: T.LibSkin }
+  'skins:saveCurrent': { args: []; ret: T.LibSkin }
+  'skins:update': { args: [id: string, patch: { name?: string; variant?: 'classic' | 'slim' }]; ret: void }
+  'skins:reset': { args: []; ret: void }
   'skins:data': { args: [id: string]; ret: string }
   'skins:delete': { args: [id: string]; ret: void }
   'skins:apply': { args: [id: string, variant: 'classic' | 'slim']; ret: void }

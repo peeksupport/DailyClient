@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.12
+- Armario nuevo: vista 3D con poses y giro, colección de skins con nombre y modelo propio, y capas con vista previa.
+- Copia la skin de cualquier jugador, arrastra un PNG o guarda la que llevas puesta.
+- Incluye lo de 0.11: claves ya configuradas y seguridad reforzada.
+### EN
+- New Wardrobe: 3D view with poses and spin, skin collection with names and models, and cape previews.
+- Copy any player’s skin, drop a PNG or save the one you are wearing.
+- Includes 0.11: built-in service keys and hardened security.
+
 ## 0.11
 - Las claves de servicios ya vienen configuradas: se elimina la sección «APIs».
 - Seguridad reforzada en argumentos de Java, ruta de Java, importación de modpacks y actualizaciones.

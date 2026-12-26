@@ -21,7 +21,7 @@ function cleanName(n: string, type: Exclude<ProjectType, 'modpack'>): string {
 }
 async function installModpack(input: InstallInput): Promise<InstalledFile[]> {
   if (input.provider !== 'modrinth') throw new Error('Los modpacks de CurseForge aún no son compatibles. Usa Modrinth.')
-  const rf = await resolveFile('modrinth', input.projectId, 'modpack', '', 'vanilla', '')
+  const rf = await resolveFile('modrinth', input.projectId, 'modpack', '', 'vanilla')
   if (!/\.mrpack$/i.test(rf.fileName)) throw new Error('Este modpack no tiene un archivo .mrpack compatible')
   const tmp = join(P.tmp, randomUUID() + '.mrpack'); const pid = `install:modpack:${input.projectId}`
   broadcast('progress', { id: pid, label: `Descargando ${rf.title}`, current: 0, total: 1 })
