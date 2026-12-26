@@ -36,7 +36,7 @@ function schedule(id: string): void {
 }
 /** Sincroniza el RPC con los ajustes (activar/desactivar/cambiar Client ID). Falla en silencio si Discord no está abierto. */
 export async function syncRpc(): Promise<void> {
-  const s = getSettings(); const id = s.discordClientId || DEFAULT_DISCORD_CLIENT_ID
+  const s = getSettings(); const id = DEFAULT_DISCORD_CLIENT_ID
   if (!s.discordRpc || !id) return shutdownRpc()
   if (client && curId === id) return apply()
   await shutdownRpc(); connect(id)

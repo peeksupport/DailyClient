@@ -31,9 +31,8 @@ export function setSettings(patch: Partial<Settings>): Settings {
   next.updateChannel = oneOf(next.updateChannel, ['stable', 'beta'], 'stable')
   next.autoBackupKeep = Math.min(50, Math.max(1, Math.round(next.autoBackupKeep)))
   next.jvmArgs = next.jvmArgs.slice(0, 2000); next.javaPath = next.javaPath.slice(0, 500)
-  if (!/^[0-9a-f-]{0,36}$/i.test(next.msClientId)) next.msClientId = cur.msClientId
-  if (!/^\d{0,25}$/.test(next.discordClientId)) next.discordClientId = cur.discordClientId
-  next.curseforgeKey = next.curseforgeKey.trim().slice(0, 200)
+  // Solo un ejecutable de Java local puede usarse para lanzar el juego
+  if (next.javaPath && (!/(^|[\\/])javaw?(\.exe)?$/i.test(next.javaPath) || next.javaPath.startsWith('\\\\'))) next.javaPath = cur.javaPath
   writeSecure(file(), next)
   return (cache = next)
 }

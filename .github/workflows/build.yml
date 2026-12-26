@@ -19,6 +19,12 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - name: Comprobar clave de CurseForge
+        shell: bash
+        env:
+          CF: ${{ secrets.CURSEFORGE_API_KEY }}
+        run: '[ -n "$CF" ] || echo "::warning::Falta el secreto CURSEFORGE_API_KEY, CurseForge no funcionará en esta versión"'
+
       - name: Compilar instalador
         run: npm run dist
         env:

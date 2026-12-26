@@ -1,6 +1,6 @@
 import { securityLog } from './logger'
 
-const FORBIDDEN = /^-(javaagent|agentlib|agentpath|Xbootclasspath|Xrun|Xm[sx]|cp$|classpath|jar$|Djava\.library\.path|Djava\.security)/i
+const FORBIDDEN = /^-(javaagent|agentlib|agentpath|Xbootclasspath|Xrun|Xm[sx]|cp$|classpath|jar$|Djava\.library\.path|Djava\.security|XX:[+-]?(OnError|OnOutOfMemoryError|Flags|VMOptionsFile)|-(upgrade-)?module-path|p$)/i
 /** Los argumentos JVM de usuario se filtran: sin agentes ni cambios de classpath/seguridad. */
 export function parseJvmArgs(s: string): string[] {
   const out: string[] = []

@@ -82,6 +82,7 @@ function createWindow(): void {
   })
   win.once('ready-to-show', () => win?.show())
   win.webContents.on('will-navigate', (e) => e.preventDefault())
+  win.webContents.on('will-attach-webview', (e) => e.preventDefault())
   win.webContents.setWindowOpenHandler(({ url }) => { if (url.startsWith('https://')) void shell.openExternal(url); return { action: 'deny' } })
   if (!app.isPackaged && dev) void win.loadURL(dev); else void win.loadFile(index)
 }

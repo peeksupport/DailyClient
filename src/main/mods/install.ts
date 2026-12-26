@@ -4,7 +4,6 @@ import { basename, join } from 'path'
 import type { InstallInput, InstalledFile, ProjectType } from '@shared/types'
 import { P, gameDir, safeJoin } from '../paths'
 import { getInstance } from '../instances'
-import { getSettings } from '../settings'
 import { download } from '../net'
 import { scanArchive } from '../zip'
 import { loadLock, saveLock } from '../integrity'
@@ -40,7 +39,7 @@ export async function installProject(input: InstallInput, depth = 0, seen = new 
   if (seen.has(key) || depth > 3) return []
   seen.add(key)
   const inst = getInstance(input.instanceId)
-  const rf = await resolveFile(input.provider, input.projectId, ptype, inst.mcVersion, inst.loader, getSettings().curseforgeKey)
+  const rf = await resolveFile(input.provider, input.projectId, ptype, inst.mcVersion, inst.loader)
   const name = cleanName(rf.fileName, ptype)
   const rel = `${FOLDER[ptype]}/${name}`
   const dest = safeJoin(gameDir(inst.id), rel)

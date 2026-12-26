@@ -16,9 +16,9 @@ export interface Account { id: string; name: string; skinUrl?: string; active: b
 export interface Settings {
   language: 'auto' | 'es' | 'en'; buttonStyle: 'rounded' | 'pill' | 'square'; onboarded: boolean; animations: boolean; closeOnLaunch: 'keep' | 'minimize' | 'hide'
   closeAction: 'exit' | 'tray'; startMaximized: boolean; accent: 'blue' | 'violet' | 'green' | 'orange' | 'pink' | 'red'; lowResources: boolean; gamePriority: 'normal' | 'above' | 'high'; defaultRamMb: number; jvmArgs: string; javaPath: string
-  discordRpc: boolean; discordClientId: string; telemetry: boolean; updateChannel: UpdateChannel
+  discordRpc: boolean; telemetry: boolean; updateChannel: UpdateChannel
   autoRepair: boolean; autoBackup: 'off' | 'before-launch' | 'after-close'; autoBackupKeep: number; autoBackupWorlds: boolean
-  checkIntegrityOnLaunch: boolean; showSnapshots: boolean; msClientId: string; curseforgeKey: string
+  checkIntegrityOnLaunch: boolean; showSnapshots: boolean
 }
 export interface AppInfo {
   version: string; versionLabel: string; platform: string; packaged: boolean; dataDir: string

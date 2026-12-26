@@ -3,7 +3,6 @@ import { shell } from 'electron'
 import type { Account } from '@shared/types'
 import { P } from './paths'
 import { readSecure, writeSecure } from './secure-store'
-import { getSettings } from './settings'
 import { DEFAULT_MS_CLIENT_ID } from '@shared/constants'
 import { securityLog } from './logger'
 import { broadcast } from './ipc'
@@ -21,7 +20,7 @@ export const listAccounts = (): Account[] => load().accounts.map(pub)
 
 export async function login(): Promise<Account> {
   try {
-    const t = await interactiveLogin(getSettings().msClientId || DEFAULT_MS_CLIENT_ID)
+    const t = await interactiveLogin(DEFAULT_MS_CLIENT_ID)
     const mc = await minecraftLogin(t.access_token)
     const st = load()
     const prev = st.accounts.find((a) => a.id === mc.uuid)
@@ -44,7 +43,7 @@ export async function getSession(): Promise<ActiveSession> {
   if (!a) throw new Error('Inicia sesión con tu cuenta de Microsoft para continuar')
   if (a.mcToken && a.mcExpiresAt && a.mcExpiresAt - Date.now() > 5 * 60_000) return { accessToken: a.mcToken, uuid: a.id, name: a.name }
   try {
-    const t = await refreshTokens(getSettings().msClientId || DEFAULT_MS_CLIENT_ID, a.refreshToken)
+    const t = await refreshTokens(DEFAULT_MS_CLIENT_ID, a.refreshToken)
     const mc = await minecraftLogin(t.access_token)
     Object.assign(a, { refreshToken: t.refresh_token ?? a.refreshToken, mcToken: mc.accessToken, mcExpiresAt: mc.expiresAt, name: mc.name, skinUrl: mc.skinUrl })
     save()

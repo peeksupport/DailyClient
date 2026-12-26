@@ -42,7 +42,7 @@ export function Search({ instance, only }: { instance?: Instance; only?: Project
         <input className="input grow" style={{ minWidth: 220 }} placeholder="Buscar…" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
       <div className="panel" style={{ padding: 0 }}>
-        {hits.length === 0 && !loading && <Empty icon="search" title="Sin resultados" text={provider === 'curseforge' ? 'Revisa tu API key de CurseForge en Ajustes → APIs o prueba otra búsqueda.' : 'Prueba con otra búsqueda.'} />}
+        {hits.length === 0 && !loading && <Empty icon="search" title="Sin resultados" text={provider === 'curseforge' ? 'Prueba con otra búsqueda.' : 'Prueba con otra búsqueda.'} />}
         {hits.map((h) => (
           <div className="result" key={`${h.provider}${h.id}`}>
             {h.iconUrl ? <img src={h.iconUrl} alt="" /> : <div className="ph" />}

@@ -11,7 +11,7 @@ import changelog from '@/assets/CHANGELOG.md?raw'
 
 type IconName = Parameters<typeof Icon>[0]['n']
 const SECTIONS: { group: string; items: [string, IconName, string][] }[] = [
-  { group: 'Ajustes del lanzador', items: [['launcher', 'rocket', 'Ajustes de lanzador'], ['java', 'code', 'Java y rendimiento'], ['storage', 'db', 'Almacenamiento'], ['appearance', 'brush', 'Apariencia'], ['apis', 'key', 'APIs'], ['language', 'globe', 'Idioma']] },
+  { group: 'Ajustes del lanzador', items: [['launcher', 'rocket', 'Ajustes de lanzador'], ['java', 'code', 'Java y rendimiento'], ['storage', 'db', 'Almacenamiento'], ['appearance', 'brush', 'Apariencia'], ['language', 'globe', 'Idioma']] },
   { group: 'Ajustes de juego', items: [['minecraft', 'sliders', 'Ajustes de Minecraft'], ['accounts', 'user', 'Cuentas'], ['backups', 'shield', 'Copias de seguridad']] },
   { group: 'Sobre', items: [['security', 'shield', 'Seguridad'], ['logs', 'term', 'Registros'], ['updates', 'refresh', 'Actualizaciones'], ['changelog', 'list', 'Registro de cambios']] }
 ]
@@ -35,7 +35,7 @@ export function SettingsPage({ section, onBack }: { section: string; onBack: () 
   if (!set || !info) return null
   const p = s.patchSettings; const maxRam = Math.min(32768, info.totalMemMb)
   const sw = (k: 'discordRpc' | 'startMaximized' | 'telemetry' | 'lowResources' | 'animations' | 'showSnapshots' | 'autoRepair' | 'checkIntegrityOnLaunch' | 'autoBackupWorlds', l: string) => <Switch label={l} on={set[k]} onChange={(v) => void p({ [k]: v })} />
-  const txt = (k: 'javaPath' | 'msClientId' | 'discordClientId' | 'curseforgeKey', ph: string, pw = false) => <input key={String(set[k])} className="input" style={{ width: 300 }} type={pw ? 'password' : 'text'} defaultValue={set[k]} placeholder={ph} onBlur={(e) => e.target.value !== set[k] && void p({ [k]: e.target.value.trim() })} />
+  const txt = (k: 'javaPath', ph: string, pw = false) => <input key={String(set[k])} className="input" style={{ width: 300 }} type={pw ? 'password' : 'text'} defaultValue={set[k]} placeholder={ph} onBlur={(e) => e.target.value !== set[k] && void p({ [k]: e.target.value.trim() })} />
 
   const rows: Row[] = [
     { sec: 'launcher', ic: 'discord', t: 'Discord RPC', d: 'Muestra a qué juegas en tu perfil de Discord.', keys: ['discordRpc'], node: sw('discordRpc', 'Discord RPC') },
@@ -51,9 +51,6 @@ export function SettingsPage({ section, onBack }: { section: string; onBack: () 
     { sec: 'appearance', ic: 'brush', t: 'Color de acento', d: 'Color de botones y selecciones.', keys: ['accent'], node: <div className="swatches">{ACCENTS.map(([k, c]) => <button key={k} aria-label={k} className={set.accent === k ? 'on' : ''} style={{ background: c }} onClick={() => void p({ accent: k })} />)}</div> },
     { sec: 'appearance', ic: 'grid', t: 'Estilo de botones', d: 'La forma de los botones en todo el cliente.', keys: ['buttonStyle'], node: <Sel value={set.buttonStyle} onChange={(v) => void p({ buttonStyle: v })} opts={[['rounded', 'Redondeado'], ['pill', 'Píldora'], ['square', 'Recto']]} /> },
     { sec: 'appearance', ic: 'zap', t: 'Animaciones', d: 'Transiciones suaves en la interfaz.', keys: ['animations'], node: sw('animations', 'Animaciones') },
-    { sec: 'apis', ic: 'key', t: 'Client ID de Azure', d: 'Opcional: DailyClient ya trae uno configurado.', keys: ['msClientId'], node: txt('msClientId', 'Predeterminado de DailyClient') },
-    { sec: 'apis', ic: 'link', t: 'Client ID de Discord', d: 'Opcional: ya viene configurado.', keys: ['discordClientId'], node: txt('discordClientId', 'Predeterminado de DailyClient') },
-    { sec: 'apis', ic: 'key', t: 'API key de CurseForge', d: 'Se guarda cifrada. Necesaria para buscar en CurseForge.', keys: ['curseforgeKey'], node: txt('curseforgeKey', 'API key', true) },
     { sec: 'language', ic: 'globe', t: 'Idioma', d: 'Idioma de la interfaz', keys: ['language'], node: <Sel value={set.language} onChange={(v) => void p({ language: v })} opts={[['auto', 'Automático'], ['es', 'Español'], ['en', 'English']]} /> },
     { sec: 'minecraft', ic: 'rocket', t: 'Reparación automática', d: 'Re-descarga y verifica archivos dañados o perdidos antes de jugar.', keys: ['autoRepair'], node: sw('autoRepair', 'Reparación automática') },
     { sec: 'minecraft', ic: 'shield', t: 'Verificar integridad al jugar', d: 'Comprueba hashes de mods y packs antes de lanzar.', keys: ['checkIntegrityOnLaunch'], node: sw('checkIntegrityOnLaunch', 'Integridad') },

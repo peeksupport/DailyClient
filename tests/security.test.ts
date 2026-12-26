@@ -43,3 +43,9 @@ describe('scanArchive', () => {
   it('bloquea ejecutables dentro del jar', () => expect(scanArchive(make('bad.jar', { 'fabric.mod.json': '{}', 'drop.exe': 'MZ' }), 'mod').ok).toBe(false))
   it('rechaza archivos que no son zip', () => expect(scanArchive(__filename, 'mod').ok).toBe(false))
 })
+
+describe('parseJvmArgs: opciones que ejecutan comandos', () => {
+  it('rechaza OnError, OnOutOfMemoryError y archivos de opciones', () => {
+    expect(parseJvmArgs('-XX:OnError=calc -XX:OnOutOfMemoryError=calc -XX:VMOptionsFile=x -XX:Flags=x -XX:+UseG1GC')).toEqual(['-XX:+UseG1GC'])
+  })
+})

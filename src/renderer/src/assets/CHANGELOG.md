@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11
+- Las claves de servicios ya vienen configuradas: se elimina la sección «APIs».
+- Seguridad reforzada en argumentos de Java, ruta de Java, importación de modpacks y actualizaciones.
+### EN
+- Service keys are now built in: the "APIs" section was removed.
+- Hardened Java arguments, Java path, modpack import and updates.
+
 ## 0.10
 - Corregido: error «ADM-ZIP: Descriptor data is malformed» al importar instancias de otros launchers.
 ### EN

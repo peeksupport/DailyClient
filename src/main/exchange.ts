@@ -8,7 +8,7 @@ import { gameDir, safeJoin } from './paths'
 import { createInstance, deleteInstance, getInstance } from './instances'
 import { loadLock, saveLock, sha256File, type Lock } from './integrity'
 import { download } from './net'
-import { safeExtract } from './zip'
+import { isExecutable, safeExtract } from './zip'
 import { securityLog } from './logger'
 import { broadcast } from './ipc'
 
@@ -52,7 +52,7 @@ async function importDc(zip: AdmZip): Promise<Instance> {
   const m = JSON.parse(zip.readAsText('dailyclient.json'))
   if (m.format !== 1 || typeof m.instance?.name !== 'string' || !LOADERS.includes(m.instance.loader)) throw new Error('Archivo .dcinstance no válido')
   const inst = createInstance({ name: m.instance.name, mcVersion: String(m.instance.mcVersion), loader: m.instance.loader as Loader, ramMb: Number(m.instance.ramMb) || undefined }, { hue: Number(m.instance.hue) || 200, loaderVersion: typeof m.instance.loaderVersion === 'string' ? m.instance.loaderVersion : undefined })
-  try { safeExtract(zip, gameDir(inst.id), { prefix: 'files/' }); await restoreLock(inst.id, m.lock?.files ?? {}) }
+  try { safeExtract(zip, gameDir(inst.id), { prefix: 'files/', blockExecutables: true }); await restoreLock(inst.id, m.lock?.files ?? {}) }
   catch (e) { deleteInstance(inst.id); throw e }
   return inst
 }
@@ -67,11 +67,13 @@ async function importMrpack(zip: AdmZip): Promise<Instance> {
     const dir = gameDir(inst.id); const lock: Lock = { files: {} }
     for (const f of idx.files ?? []) {
       if (f.env?.client === 'unsupported') continue
+      if (isExecutable(String(f.path))) { securityLog('warn', 'IMPORT_BLOCKED', `Ejecutable omitido al importar: ${String(f.path).slice(0, 80)}`); continue }
+      if (!f.hashes?.sha512 && !f.hashes?.sha1) throw new Error('El modpack no incluye el hash de un archivo: importación cancelada')
       const dest = safeJoin(dir, String(f.path))
       const { sha256 } = await download(f.downloads[0], dest, { sha512: f.hashes?.sha512, sha1: f.hashes?.sha1 })
       if (/^mods\/[^/]+\.jar$/i.test(f.path)) lock.files[f.path] = { sha256, url: f.downloads[0], name: String(f.path).split('/').pop()!, type: 'mod', provider: 'modrinth' }
     }
-    safeExtract(zip, dir, { prefix: 'overrides/' }); safeExtract(zip, dir, { prefix: 'client-overrides/' })
+    safeExtract(zip, dir, { prefix: 'overrides/', blockExecutables: true }); safeExtract(zip, dir, { prefix: 'client-overrides/', blockExecutables: true })
     saveLock(inst.id, lock)
   } catch (e) { deleteInstance(inst.id); throw e }
   return inst

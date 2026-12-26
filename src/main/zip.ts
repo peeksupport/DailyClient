@@ -4,9 +4,13 @@ import { mkdirSync, writeFileSync } from 'fs'
 import { dirname } from 'path'
 import type { ProjectType } from '@shared/types'
 import { safeJoin } from './paths'
+import { securityLog } from './logger'
+
+/** Windows ignora puntos y espacios finales, por eso se quitan antes de mirar la extensión. */
+export const isExecutable = (name: string): boolean => /\.(exe|msi|bat|cmd|ps1|vbs|vbe|scr|lnk|com|hta|pif|wsf|reg)$/i.test(name.replace(/[. ]+$/, ''))
 
 /** Extracción segura: sin zip-slip, con límites de entradas y tamaño (anti zip-bomb). */
-export function safeExtract(zip: AdmZip, dest: string, opts: { prefix?: string; maxBytes?: number } = {}): void {
+export function safeExtract(zip: AdmZip, dest: string, opts: { prefix?: string; maxBytes?: number; blockExecutables?: boolean } = {}): void {
   const entries = zip.getEntries()
   if (entries.length > 100_000) throw new Error('Archivo con demasiadas entradas')
   let total = 0
@@ -17,6 +21,7 @@ export function safeExtract(zip: AdmZip, dest: string, opts: { prefix?: string; 
     if (!name) continue
     total += e.header.size
     if (total > (opts.maxBytes ?? 4 * 1024 ** 3)) throw new Error('Contenido descomprimido demasiado grande')
+    if (opts.blockExecutables && isExecutable(name)) { securityLog('warn', 'IMPORT_BLOCKED', `Ejecutable omitido al importar: ${name.slice(0, 80)}`); continue }
     const out = safeJoin(dest, name)
     mkdirSync(dirname(out), { recursive: true })
     writeFileSync(out, e.getData())

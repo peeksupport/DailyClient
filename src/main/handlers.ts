@@ -81,7 +81,7 @@ export function registerHandlers(getWin: () => BrowserWindow | null): void {
   handle('instances:verify', (id) => verifyInstance(assertId(id)))
   handle('instances:repair', (id) => withLock(`inst:${assertId(id)}`, () => repairInstance(id)))
 
-  handle('mods:search', (i) => searchProjects(i, getSettings().curseforgeKey))
+  handle('mods:search', (i) => searchProjects(i))
   const L = (id: string) => `inst:${assertId(id)}`
   const idle = (id: string) => { if (isRunning(assertId(id))) throw new Error('Cierra Minecraft antes de hacer esto') }
   handle('mods:install', (i) => withLock(L(i.instanceId), () => installProject(i)))

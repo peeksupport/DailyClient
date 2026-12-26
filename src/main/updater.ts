@@ -63,6 +63,7 @@ export async function installUpdate(rollback: boolean): Promise<void> {
   const r = pending; if (!r) throw new Error('No hay actualización disponible')
   const t = rollback ? r.previous : r
   if (!t) throw new Error('No hay versión anterior disponible')
+  if (!/^[\w.\-]{1,30}$/.test(t.version)) throw new Error('Versión de actualización no válida')
   const dest = join(P.updates, `DailyClient-Setup-${t.version}.exe`)
   await download(t.url, dest, { sha256: t.sha256, onProgress: (c, tot) => broadcast('progress', { id: 'update', label: `Descargando ${t.version}`, current: c, total: tot || c }) })
   broadcast('progress', { id: 'update', label: 'Listo', current: 1, total: 1, done: true })
