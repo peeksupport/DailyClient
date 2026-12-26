@@ -6,7 +6,10 @@ import { useStore } from '@/lib/store'
 import { fmtDate } from '@/lib/format'
 
 export type Page = 'home' | 'versions' | 'search' | 'news' | 'screens' | 'wardrobe' | 'settings' | 'instance'
-const NAV: [Page, string][] = [['home', 'Inicio'], ['versions', 'Versiones'], ['search', 'Buscar'], ['news', 'Noticias'], ['screens', 'Capturas'], ['wardrobe', 'Armario']]
+const NAV: [Page, string, string][] = [
+  ['home', 'Inicio', 'M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10'], ['versions', 'Versiones', 'M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5'],
+  ['search', 'Buscar', 'M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4'], ['news', 'Noticias', 'M4 4h13v16H5a1 1 0 01-1-1zM17 8h3v10a2 2 0 01-2 2M7 8h7M7 12h7M7 16h4'],
+  ['screens', 'Capturas', 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 8.5h.01'], ['wardrobe', 'Armario', 'M9 4L4 7l2 4 2-1v10h8V10l2 1 2-4-5-3a3 3 0 01-6 0z']]
 
 function useOutside(open: boolean, close: () => void) {
   const ref = useRef<HTMLDivElement>(null)
@@ -27,9 +30,11 @@ export function TitleBar({ page, go, openSettings, openStats }: { page: Page; go
   const tile = (on: boolean, ic: 'discord' | 'zap', t: string, fn: () => void) => (
     <button className={`tile ${on ? 'on' : ''}`} onClick={fn}><Icon n={ic} size={22} /><div><b>{t}</b><span>{on ? 'Activado' : 'Desactivado'}</span></div></button>)
   return (
-    <header className="titlebar">
-      <div className="brand"><img src={star} alt="" />DAILYCLIENT</div>
-      <nav className="nav" aria-label="Principal">{NAV.map(([k, l]) => <button key={k} className={page === k ? 'on' : ''} onClick={() => go(k)}>{l}</button>)}</nav>
+    <>
+    <aside className="rail">
+      <img className="rail-logo" src={star} alt="DailyClient" />
+      <nav className="rail-nav" aria-label="Principal">{NAV.map(([k, l, d]) => <button key={k} className={page === k ? 'on' : ''} aria-current={page === k ? 'page' : undefined} onClick={() => go(k)}>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg><span>{l}</span></button>)}</nav>
       <div className="tools">
         <button className="icon-btn" title="Cuentas" aria-label="Cuentas" onClick={() => openSettings('accounts')}><Icon n="user" /></button>
         <div className="anchor" ref={bellRef}>
@@ -54,11 +59,14 @@ export function TitleBar({ page, go, openSettings, openStats }: { page: Page; go
                 {s.active && <button onClick={to(() => void invoke('accounts:remove', s.active!.id))}><Icon n="logout" size={18} />Cerrar sesión</button>}</div>
             </div>)}
         </div>
-        <span className="sep" />
+      </div>
+    </aside>
+    <header className="winbar">
+      <span className="winbar-title">DailyClient</span>
         <button className="icon-btn" aria-label="Minimizar" onClick={() => void invoke('win:minimize')}><Icon n="min" /></button>
         <button className="icon-btn" aria-label="Maximizar" onClick={() => void invoke('win:toggleMaximize')}><Icon n="max" size={16} /></button>
         <button className="icon-btn close" aria-label="Cerrar" onClick={() => void invoke('win:close')}><Icon n="x" /></button>
-      </div>
     </header>
+    </>
   )
 }

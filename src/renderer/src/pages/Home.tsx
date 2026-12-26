@@ -29,7 +29,8 @@ export function Home({ go, openInstance }: { go: (p: Page) => void; openInstance
   const act = async (f: () => Promise<unknown>, ok?: string) => { try { await f(); if (ok) s.toast('success', ok) } catch (e) { s.toast('error', errMsg(e)) } }
   const image = bg ?? art
   return (
-    <div className="hero" style={{ ['--hue' as string]: inst?.hue ?? 205 }}>
+    <div className="home" style={{ ['--hue' as string]: inst?.hue ?? 205 }}>
+      <div className="hero">
       <div key={(inst?.id ?? '') + (image ? 'i' : 'g')} className={`art ${image ? 'img' : 'gen'}`} style={image ? { backgroundImage: `url(${image})` } : undefined} />
       {!inst ? (
         <div className="hero-body"><div className="hero-title">Bienvenido</div><p className="hero-sub">Crea tu primera instancia para empezar a jugar.</p>
@@ -38,23 +39,28 @@ export function Home({ go, openInstance }: { go: (p: Page) => void; openInstance
         <div className="hero-body" key={inst.id}>
           <div className="hero-title">{inst.name}</div>
           <div className="hero-sub">{inst.mcVersion} {loaderName(inst.loader)}</div>
-          <div className="hero-actions">
-            {busy && mine && s.game.status === 'running'
-              ? <button className="btn danger lg" onClick={() => void invoke('game:stop')}><Icon n="stop" size={16} />Detener</button>
-              : <button className="btn primary lg" disabled={busy} onClick={() => void play()}>{!s.active ? 'Iniciar sesión' : s.game.status === 'preparing' && mine ? 'Preparando…' : 'Lanzar'}</button>}
-            <button className="btn ghost square" aria-label="Ajustes de la instancia" onClick={() => openInstance(inst.id)}><Icon n="sliders" /></button>
-            <button className="btn ghost square" aria-label="Consola del juego" onClick={async () => setLogs(await invoke('game:logs'))}><Icon n="term" /></button>
-          </div>
           {s.progress && <ProgressBar p={s.progress} />}
         </div>
       )}
-      <div className="cards">
+      </div>
+      <div className="launchbar">
+      <div className="picks">
         {s.instances.slice(0, 6).map((i) => (
-          <button key={i.id} className={`card ${i.id === inst?.id ? 'sel' : ''}`} style={{ ['--hue' as string]: i.hue }} onClick={() => s.select(i.id)} onContextMenu={(e) => { e.preventDefault(); setMenu({ x: e.clientX, y: e.clientY, i }) }}>
+          <button key={i.id} className={`pick ${i.id === inst?.id ? 'sel' : ''}`} style={{ ['--hue' as string]: i.hue }} onClick={() => s.select(i.id)} onContextMenu={(e) => { e.preventDefault(); setMenu({ x: e.clientX, y: e.clientY, i }) }}>
             <CardArt mc={i.mcVersion} /><div className="meta"><div className="name">{i.name}</div><div className="ver">{i.mcVersion} · {loaderName(i.loader)}</div></div>
           </button>
         ))}
-        <button className="card more" aria-label="Todas las versiones" onClick={() => go('versions')}><Icon n="grid" size={26} /></button>
+        <button className="pick more" aria-label="Todas las versiones" onClick={() => go('versions')}><Icon n="grid" size={22} /></button>
+      </div>
+      {inst && (
+          <div className="hero-actions">
+            {busy && mine && s.game.status === 'running'
+              ? <button className="btn danger play" onClick={() => void invoke('game:stop')}><Icon n="stop" size={16} />Detener</button>
+              : <button className="btn primary play" disabled={busy} onClick={() => void play()}>{!s.active ? 'Iniciar sesión' : s.game.status === 'preparing' && mine ? 'Preparando…' : 'Lanzar'}</button>}
+            <button className="btn ghost square" aria-label="Ajustes de la instancia" onClick={() => openInstance(inst.id)}><Icon n="sliders" /></button>
+            <button className="btn ghost square" aria-label="Consola del juego" onClick={async () => setLogs(await invoke('game:logs'))}><Icon n="term" /></button>
+          </div>
+      )}
       </div>
       {menu && (
         <div className="ctx" style={{ left: Math.min(menu.x, window.innerWidth - 230), top: Math.min(menu.y, window.innerHeight - 250) }} onClick={(e) => e.stopPropagation()}>

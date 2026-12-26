@@ -71,7 +71,7 @@ export default function App() {
   if (!s.settings) return <div className="app" />
   if (!s.settings.onboarded) return <Welcome />
   return (
-    <div className={`app ${s.settings?.animations === false ? 'no-anim' : ''} ${lite ? 'lite' : ''}`}>
+    <div className={`app shell ${s.settings?.animations === false ? 'no-anim' : ''} ${lite ? 'lite' : ''}`}>
       <TitleBar page={page} go={setPage} openSettings={openSettings} openStats={() => setStats(true)} />
       <main className="content">
         <Boundary key={page}><Suspense fallback={null}>

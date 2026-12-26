@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13
+- Nuevo diseño propio: barra lateral, inicio con barra de lanzamiento y colores renovados.
+- Versiones, Buscar, Noticias y Armario reorganizados. Las funciones no cambian.
+### EN
+- A new look of our own: side bar, home screen with a launch bar and refreshed colors.
+- Versions, Search, News and Wardrobe rearranged. Features are unchanged.
+
 ## 0.12
 - Armario nuevo: vista 3D con poses y giro, colección de skins con nombre y modelo propio, y capas con vista previa.
 - Copia la skin de cualquier jugador, arrastra un PNG o guarda la que llevas puesta.
