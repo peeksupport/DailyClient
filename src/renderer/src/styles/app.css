@@ -201,7 +201,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 
 /* ===== v0.08: estilo de botones ===== */
 :root[data-btn=pill]{--r-btn:99px}
-:root[data-btn=square]{--r-btn:3px}
+:root[data-btn=square]{--r-btn:0px}
 .btn,.btn.lg,.seg,.seg button,.nav button,.chip{border-radius:var(--r-btn)}
 
 /* ===== v0.08: repaso visual ===== */
@@ -345,3 +345,36 @@ h1,h2,h3,.hero-title{font-family:var(--font-display)}
 .wardrobe{grid-template-columns:minmax(0,1fr) 320px}
 .wardrobe .stage{order:2;position:sticky;top:0}
 .stage-view canvas{width:auto!important;height:clamp(230px,40vh,400px)!important}
+
+/* ===== v0.14: estilo «bloques» — piedra cálida, relieve sólido, sin brillos ni degradados ===== */
+h1,h2,h3,.hero-title,.btn.play{font-family:var(--font-display);font-stretch:condensed}
+.content::before{display:none}
+.panel,.srow,.stat-card,.mod-card,.skin-item,.result,.news-card,.inst-card,.stage{background:var(--surface);border:2px solid var(--border);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.panel:has(>.result){background:none;border:0;box-shadow:none}
+/* botones con canto: se hunden al pulsar */
+.btn{box-shadow:inset 0 -3px 0 rgba(0,0,0,.28);border:0}
+.btn.primary{box-shadow:inset 0 -3px 0 rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.16)}
+.btn.ghost{background:var(--surface-2)}.btn.ghost:hover{background:var(--surface-3)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 -1px 0 rgba(0,0,0,.28)}
+.seg{background:var(--bg);border:2px solid var(--border)}.seg button.on{background:var(--surface-3);box-shadow:inset 0 -3px 0 var(--accent)}
+.input,select{border-width:2px}
+.app.shell>.content{margin:0;border:0;border-top:2px solid var(--border);border-left:2px solid var(--border);border-radius:0}
+.rail-nav button.on{background:var(--accent);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}.rail-nav button.on svg{color:#fff}
+.page-head h1{font-size:34px;text-transform:none}
+.set-side,.w-brand{background:var(--bg)}
+.stage-view{background:var(--bg)}
+/* inicio: arte grande y columna de instancias */
+.home{display:grid;grid-template-columns:minmax(0,1fr) 280px;grid-template-rows:minmax(0,1fr)}
+.hero::after{background:linear-gradient(0deg,rgba(17,16,14,.8),transparent 40%)}
+.hero-title{font-size:58px;text-shadow:3px 3px 0 rgba(0,0,0,.55)}
+.launchbar{flex-direction:column;align-items:stretch;min-height:0;gap:var(--s3);padding:var(--s3);border-top:0;border-left:2px solid var(--border);background:var(--bg-elev)}
+.picks{flex-direction:column;min-height:0;overflow-x:hidden;overflow-y:auto}
+.pick{flex:0 0 74px;width:100%;border-width:2px}
+.pick.sel{box-shadow:none;border-color:var(--accent)}
+.pick::after{background:linear-gradient(90deg,rgba(12,11,10,.88),rgba(12,11,10,.3))}
+.pick.more{flex:0 0 40px}
+.launchbar .hero-actions{flex:none}
+.btn.play{flex:1;min-width:0;height:60px;font-size:24px;letter-spacing:.01em}
+:root[data-btn=rounded] .btn.play{border-radius:0;clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px))}
+.inst-card:hover,.skin-item:hover,.news-card:hover,.result:hover{border-color:var(--border-strong);background:var(--surface-2)}
+.skin-item.on{border-color:var(--accent)}

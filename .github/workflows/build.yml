@@ -19,6 +19,20 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - name: Activar firma de actualizaciones
+        shell: bash
+        env:
+          KEY_STABLE: ${{ secrets.UPDATE_KEY_STABLE }}
+          KEY_BETA: ${{ secrets.UPDATE_KEY_BETA }}
+        run: |
+          if [ -z "$KEY_STABLE" ]; then
+            if curl -fsSL "https://github.com/${{ github.repository }}/releases/latest/download/latest.json" -o /dev/null; then
+              echo "::error::Las versiones publicadas van firmadas y falta el secreto UPDATE_KEY_STABLE. Sin él, los usuarios no podrían actualizar."; exit 1
+            fi
+            echo "::warning::Actualizaciones sin firma (falta UPDATE_KEY_STABLE). Ejecuta crear-clave.bat."
+          fi
+          node scripts/embed-update-keys.mjs
+
       - name: Comprobar clave de CurseForge
         shell: bash
         env:

@@ -38,7 +38,7 @@ export function registerHandlers(getWin: () => BrowserWindow | null): void {
   }))
   handle('app:openExternal', async (url) => {
     const u = new URL(url)
-    if (u.protocol !== 'https:') throw new Error('Solo se permiten enlaces HTTPS')
+    if (u.protocol !== 'https:' || u.username || u.password) throw new Error('Solo se permiten enlaces HTTPS')
     await shell.openExternal(u.href)
   })
   handle('app:openPath', async (kind, id) => {

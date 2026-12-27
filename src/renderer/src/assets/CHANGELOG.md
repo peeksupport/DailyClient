@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14
+- Nuevo estilo «bloques»: piedra cálida, botones con relieve e inicio con columna de instancias.
+- Seguridad: firma de actualizaciones lista para activar, enlaces externos y archivos importados más protegidos.
+### EN
+- New "block" style: warm stone, raised buttons and a home screen with an instance column.
+- Security: update signing ready to enable, safer external links and imported archives.
+
 ## 0.13
 - Nuevo diseño propio: barra lateral, inicio con barra de lanzamiento y colores renovados.
 - Versiones, Buscar, Noticias y Armario reorganizados. Las funciones no cambian.

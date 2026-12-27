@@ -13,7 +13,7 @@ export const isExecutable = (name: string): boolean => /\.(exe|msi|bat|cmd|ps1|v
 export function safeExtract(zip: AdmZip, dest: string, opts: { prefix?: string; maxBytes?: number; blockExecutables?: boolean } = {}): void {
   const entries = zip.getEntries()
   if (entries.length > 100_000) throw new Error('Archivo con demasiadas entradas')
-  let total = 0
+  let total = 0; let real = 0
   for (const e of entries) {
     if (e.isDirectory) continue
     let name = e.entryName.replace(/\\/g, '/')
@@ -24,7 +24,10 @@ export function safeExtract(zip: AdmZip, dest: string, opts: { prefix?: string; 
     if (opts.blockExecutables && isExecutable(name)) { securityLog('warn', 'IMPORT_BLOCKED', `Ejecutable omitido al importar: ${name.slice(0, 80)}`); continue }
     const out = safeJoin(dest, name)
     mkdirSync(dirname(out), { recursive: true })
-    writeFileSync(out, e.getData())
+    const data = e.getData()
+    real += data.length // el tamaño declarado en la cabecera puede mentir
+    if (real > (opts.maxBytes ?? 4 * 1024 ** 3)) throw new Error('Contenido descomprimido demasiado grande')
+    writeFileSync(out, data)
   }
 }
 

@@ -1,15 +1,15 @@
 /* DailyClient · Design tokens. Fuente única de verdad: ver docs/DESIGN_SYSTEM.md */
 :root {
-  --bg: #0c0d10; --bg-elev: #121317; --surface: #181a1f; --surface-2: #1f2228; --surface-3: #2a2e36;
-  --border: #272b33; --border-strong: #3b414d;
-  --text: #eef0f4; --text-2: #a6acb9; --text-3: #717886;
+  --bg: #11100e; --bg-elev: #181715; --surface: #211f1c; --surface-2: #2a2824; --surface-3: #36332e;
+  --border: #38352f; --border-strong: #524e45;
+  --text: #f4f1ea; --text-2: #b8b2a6; --text-3: #858075;
   --accent: #0a84ff; --accent-hover: #2f98ff; --accent-press: #006fe0; --accent-soft: rgba(10, 132, 255, 0.16);
-  --r-btn: 10px;
+  --r-btn: 3px;
   --success: #3fb97c; --warning: #e5a935; --danger: #e5534b; --danger-soft: rgba(229, 83, 75, 0.14);
-  --r-sm: 6px; --r-md: 10px; --r-lg: 14px; --r-xl: 20px;
+  --r-sm: 2px; --r-md: 3px; --r-lg: 4px; --r-xl: 6px;
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
   --font: 'Segoe UI Variable Text', 'Segoe UI', 'Poppins', system-ui, sans-serif;
-  --font-display: 'Segoe UI Variable Display', 'Segoe UI', 'Poppins', system-ui, sans-serif;
+  --font-display: 'Bahnschrift', 'Segoe UI Variable Display', 'Segoe UI', 'Poppins', system-ui, sans-serif;
   --fs-xs: 12px; --fs-sm: 13px; --fs-md: 14px; --fs-lg: 16px; --fs-xl: 20px; --fs-2xl: 28px; --fs-hero: 64px;
   --shadow-pop: 0 18px 48px rgba(0, 0, 0, 0.55);
   --dur-fast: 120ms; --dur: 220ms; --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
