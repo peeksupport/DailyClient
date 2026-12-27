@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.16
+- Corregida la fila de instancias del inicio, que se veía cortada.
+- Acabado más ligero en el inicio y el menú.
+### EN
+- Fixed the instance row on the home screen, which was cut off.
+- A lighter finish for the home screen and the menu.
+
 ## 0.15
 - Diseño limpio y moderno: menú flotante, botón de lanzar centrado y la estrella de DailyClient en el inicio.
 ### EN
