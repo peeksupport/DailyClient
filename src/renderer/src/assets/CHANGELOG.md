@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.15
+- Diseño limpio y moderno: menú flotante, botón de lanzar centrado y la estrella de DailyClient en el inicio.
+### EN
+- A clean, modern design: floating menu, centered launch button and the DailyClient star on the home screen.
+
 ## 0.14
 - Nuevo estilo «bloques»: piedra cálida, botones con relieve e inicio con columna de instancias.
 - Seguridad: firma de actualizaciones lista para activar, enlaces externos y archivos importados más protegidos.

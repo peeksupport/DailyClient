@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Instance, IntegrityIssue } from '@shared/types'
 import { Icon } from '@/components/Icon'
+import { Star } from '@/components/Star'
 import { IntegrityPrompt, CreateInstance } from '@/components/InstanceDialogs'
 import { Modal, ProgressBar } from '@/components/ui'
 import { errMsg, invoke, on } from '@/lib/api'
@@ -37,8 +38,8 @@ export function Home({ go, openInstance }: { go: (p: Page) => void; openInstance
           <div className="hero-actions">{!s.active && <button className="btn primary" onClick={() => void s.login()}>Iniciar sesión con Microsoft</button>}<button className={`btn ${s.active ? 'primary' : 'ghost'}`} onClick={() => setCreate(true)}><Icon n="plus" size={18} />Nueva instancia</button></div></div>
       ) : (
         <div className="hero-body" key={inst.id}>
+          <Star className="hero-star" />
           <div className="hero-title">{inst.name}</div>
-          <div className="hero-sub">{inst.mcVersion} {loaderName(inst.loader)}</div>
           {s.progress && <ProgressBar p={s.progress} />}
         </div>
       )}
@@ -56,7 +57,7 @@ export function Home({ go, openInstance }: { go: (p: Page) => void; openInstance
           <div className="hero-actions">
             {busy && mine && s.game.status === 'running'
               ? <button className="btn danger play" onClick={() => void invoke('game:stop')}><Icon n="stop" size={16} />Detener</button>
-              : <button className="btn primary play" disabled={busy} onClick={() => void play()}>{!s.active ? 'Iniciar sesión' : s.game.status === 'preparing' && mine ? 'Preparando…' : 'Lanzar'}</button>}
+              : <button className="btn primary play" disabled={busy} onClick={() => void play()}>{!s.active ? 'Iniciar sesión' : s.game.status === 'preparing' && mine ? 'Preparando…' : 'Lanzar'}<small>{inst.mcVersion} · {loaderName(inst.loader)}</small></button>}
             <button className="btn ghost square" aria-label="Ajustes de la instancia" onClick={() => openInstance(inst.id)}><Icon n="sliders" /></button>
             <button className="btn ghost square" aria-label="Consola del juego" onClick={async () => setLogs(await invoke('game:logs'))}><Icon n="term" /></button>
           </div>
